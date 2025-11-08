@@ -12,6 +12,7 @@
         pkgs = nixpkgs.legacyPackages.${system};
       in
       {
+        # Rust 项目构建
         packages.default = pkgs.rustPlatform.buildRustPackage {
           pname = "treesnap";
           version = "0.1.0";
@@ -24,12 +25,12 @@
           meta = with pkgs.lib; {
             description = "A project snapshot tool";
             homepage = "https://github.com/YaomaRiff/treesnap";
-            license = licenses.mit; # 根据你的实际 license 调整
+            license = licenses.mit;
             maintainers = [ ];
           };
         };
 
-        # 开发环境（可选，但很有用）
+        # 可选：开发环境
         devShells.default = pkgs.mkShell {
           buildInputs = with pkgs; [
             rustc
